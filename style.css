@@ -1,0 +1,140 @@
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .clock-container {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 
+                0 0 20px rgba(0, 0, 0, 0.7),
+                0 0 40px rgba(255, 255, 255, 0.1),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .clock-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 8s linear infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        #clock {
+            font-size: 70px;
+            color: #fff;
+            font-weight: bold;
+            letter-spacing: 5px;
+            text-shadow: 
+                0 0 10px #fff,
+                0 0 20px #ff0080,
+                0 0 30px #ff0080;
+            position: relative;
+            z-index: 1;
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(to right, #ff8a00, #da1b60);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: textGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes textGlow {
+            from {
+                text-shadow: 
+                    0 0 10px #fff,
+                    0 0 20px #ff0080,
+                    0 0 30px #ff0080;
+            }
+            to {
+                text-shadow: 
+                    0 0 5px #fff,
+                    0 0 10px #ff0080,
+                    0 0 15px #ff0080,
+                    0 0 20px #ff0080;
+            }
+        }
+
+        .clock-label {
+            text-align: center;
+            margin-top: 15px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .clock-container {
+                padding: 30px 40px;
+            }
+            
+            #clock {
+                font-size: 50px;
+                letter-spacing: 3px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .clock-container {
+                padding: 20px 30px;
+                border-radius: 15px;
+            }
+            
+            #clock {
+                font-size: 40px;
+                letter-spacing: 2px;
+            }
+            
+            .clock-label {
+                font-size: 12px;
+                letter-spacing: 2px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .clock-container {
+                padding: 15px 20px;
+            }
+            
+            #clock {
+                font-size: 32px;
+                letter-spacing: 1px;
+            }
+        }
