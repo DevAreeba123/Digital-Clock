@@ -74,21 +74,6 @@
             animation: textGlow 2s ease-in-out infinite alternate;
         }
 
-        @keyframes textGlow {
-            from {
-                text-shadow: 
-                    0 0 10px #fff,
-                    0 0 20px #ff0080,
-                    0 0 30px #ff0080;
-            }
-            to {
-                text-shadow: 
-                    0 0 5px #fff,
-                    0 0 10px #ff0080,
-                    0 0 15px #ff0080,
-                    0 0 20px #ff0080;
-            }
-        }
 
         .clock-label {
             text-align: center;
@@ -139,3 +124,4 @@
             }
 
         }
+
